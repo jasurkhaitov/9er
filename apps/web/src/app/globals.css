@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	color-scheme: light;
+	--canvas: #f9fbfc;
+	--surface: #ffffff;
+	--float: #ffffff;
+	--sunken: #f3f7f9;
+	--hover: #ecf5fa;
+	--selected: #eef5f9;
+	--ink: #17171a;
+	--ink-muted: #647481;
+	--ink-faint: #a1a7b7;
+	--line: #e9ebf0;
+	--switch-off: #c2c7d4;
+	--brand: #2ec262;
+	--brand-hover: #1ab14f;
+	--on-brand: #ffffff;
+	--brand-tint: #ecfbf2;
+	--action: #17171a;
+	--on-action: #ffffff;
+	--amber: #cc8907;
+	--amber-tint: #fbebd2;
+	--danger: #f95a5a;
+	--danger-tint: #fee5e5;
+	--scrim: #17171a80;
+	--shadow-tab-value: 0 2px 10px rgba(39, 68, 98, 0.05);
+	--shadow-panel-value: 0 5px 16.9px rgba(39, 68, 98, 0.05);
+	--shadow-hover-value: 0 4px 9px rgba(27, 46, 34, 0.1);
+}
+.dark {
+	color-scheme: dark;
+	--canvas: #1c1f25;
+	--surface: #17191e;
+	--float: #21242b;
+	--sunken: #21252c;
+	--hover: #2d333c;
+	--selected: #272c34;
+	--ink: #eceef2;
+	--ink-muted: #9aa5b1;
+	--ink-faint: #6c7585;
+	--line: #2a2f38;
+	--switch-off: #4b5362;
+	--brand: #2ec262;
+	--brand-hover: #1ab14f;
+	--on-brand: #ffffff;
+	--brand-tint: #12291c;
+	--action: #363c46;
+	--on-action: #ffffff;
+	--amber: #f1c24c;
+	--amber-tint: #3a2e14;
+	--danger: #ff6b6b;
+	--danger-tint: #3a1d1f;
+	--scrim: #000000a6;
+	--shadow-tab-value: 0 2px 10px rgba(0, 0, 0, 0.45);
+	--shadow-panel-value: 0 5px 16.9px rgba(0, 0, 0, 0.45);
+	--shadow-hover-value: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+	--color-*: initial;
+	--radius-*: initial;
+	--text-*: initial;
+	--shadow-*: initial;
+	--font-weight-*: initial;
+
+	--font-sans: var(--font-mulish), "Segoe UI", system-ui, sans-serif;
+
+	--color-transparent: transparent;
+	--color-current: currentColor;
+	--color-canvas: var(--canvas);
+	--color-surface: var(--surface);
+	--color-float: var(--float);
+	--color-sunken: var(--sunken);
+	--color-hover: var(--hover);
+	--color-selected: var(--selected);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-ink-faint: var(--ink-faint);
+	--color-line: var(--line);
+	--color-switch-off: var(--switch-off);
+	--color-brand: var(--brand);
+	--color-brand-hover: var(--brand-hover);
+	--color-on-brand: var(--on-brand);
+	--color-brand-tint: var(--brand-tint);
+	--color-action: var(--action);
+	--color-on-action: var(--on-action);
+	--color-amber: var(--amber);
+	--color-amber-tint: var(--amber-tint);
+	--color-danger: var(--danger);
+	--color-danger-tint: var(--danger-tint);
+	--color-scrim: var(--scrim);
+
+	--color-background: var(--canvas);
+	--color-foreground: var(--ink);
+	--color-card: var(--surface);
+	--color-card-foreground: var(--ink);
+	--color-popover: var(--float);
+	--color-popover-foreground: var(--ink);
+	--color-primary: var(--brand);
+	--color-primary-foreground: var(--on-brand);
+	--color-secondary: var(--action);
+	--color-secondary-foreground: var(--on-action);
+	--color-muted: var(--sunken);
+	--color-muted-foreground: var(--ink-muted);
+	--color-accent: var(--hover);
+	--color-accent-foreground: var(--ink);
+	--color-destructive: var(--danger);
+	--color-border: var(--line);
+	--color-input: var(--line);
+	--color-ring: var(--brand);
+	--color-sidebar: var(--surface);
+	--color-sidebar-foreground: var(--ink);
+	--color-sidebar-primary: var(--brand);
+	--color-sidebar-primary-foreground: var(--on-brand);
+	--color-sidebar-accent: var(--canvas);
+	--color-sidebar-accent-foreground: var(--ink);
+	--color-sidebar-border: var(--line);
+	--color-sidebar-ring: var(--brand);
+
+	--color-white: #ffffff;
+
+	--radius-box: 4px;
+	--radius-control: 6px;
+	--radius-panel: 8px;
+	--radius-card: 16px;
+	--radius-full: 9999px;
+	--radius-xs: 4px;
+	--radius-sm: 6px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-xl: 16px;
+
+	--container-page: 1168px;
+
+	--shadow-tab: var(--shadow-tab-value);
+	--shadow-panel: var(--shadow-panel-value);
+	--shadow-hover: var(--shadow-hover-value);
+	--shadow-sm: var(--shadow-tab-value);
+	--shadow-md: var(--shadow-panel-value);
+	--shadow-lg: var(--shadow-panel-value);
+
+	--font-weight-normal: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	--text-micro: 9.33px;
+	--text-micro--line-height: 20px;
+	--text-micro--font-weight: 700;
+	--text-micro--letter-spacing: 0.1em;
+	--text-caption: 14px;
+	--text-caption--line-height: 20px;
+	--text-caption--font-weight: 400;
+	--text-label: 14px;
+	--text-label--line-height: 20px;
+	--text-label--font-weight: 700;
+	--text-body: 16px;
+	--text-body--line-height: 24px;
+	--text-body--font-weight: 400;
+	--text-nav: 16px;
+	--text-nav--line-height: 24px;
+	--text-nav--font-weight: 500;
+	--text-action-text: 16px;
+	--text-action-text--line-height: 24px;
+	--text-action-text--font-weight: 600;
+	--text-title: 18px;
+	--text-title--line-height: 28px;
+	--text-title--font-weight: 600;
+	--text-write: 24px;
+	--text-write--line-height: 32px;
+	--text-write--font-weight: 400;
+	--text-write--letter-spacing: 0.6px;
+	--text-write-sm: 18px;
+	--text-write-sm--line-height: 28px;
+	--text-write-sm--font-weight: 400;
+	--text-write-sm--letter-spacing: 0.3px;
+	--text-heading: 30px;
+	--text-heading--line-height: 36px;
+	--text-heading--font-weight: 700;
+	--text-heading--letter-spacing: -0.75px;
+	--text-display: 48px;
+	--text-display--line-height: 48px;
+	--text-display--font-weight: 700;
+	--text-display--letter-spacing: -1.2px;
+	--text-xs: 14px;
+	--text-xs--line-height: 20px;
+	--text-sm: 14px;
+	--text-sm--line-height: 20px;
+	--text-base: 16px;
+	--text-base--line-height: 24px;
+	--text-lg: 18px;
+	--text-lg--line-height: 28px;
+	--text-xl: 20px;
+	--text-xl--line-height: 28px;
+	--text-2xl: 24px;
+	--text-2xl--line-height: 32px;
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-canvas text-ink font-sans text-body;
+	}
+	:focus-visible {
+		outline: 2px solid var(--brand);
+		outline-offset: 2px;
+	}
+	@media (pointer: fine) {
+		::-webkit-scrollbar {
+			@apply size-2.5;
+		}
+		::-webkit-scrollbar-track {
+			@apply my-1 bg-transparent;
+		}
+		::-webkit-scrollbar-thumb {
+			@apply rounded-full border-3 border-transparent bg-switch-off bg-clip-content;
+		}
+		::-webkit-scrollbar-thumb:hover,
+		::-webkit-scrollbar-thumb:active {
+			@apply bg-ink-faint;
+		}
+	}
+	@supports not selector(::-webkit-scrollbar) {
+		* {
+			scrollbar-width: thin;
+			scrollbar-color: var(--switch-off) transparent;
+		}
+	}
+}

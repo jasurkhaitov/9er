@@ -1,0 +1,9 @@
+{
+  "name": "9er",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "db:migrate": "pnpm --filter db migrate"
+  },
+  "packageManager": "pnpm@9.14.2"
+}
