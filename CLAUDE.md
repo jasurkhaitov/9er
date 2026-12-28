@@ -1,74 +1,74 @@
-Quyidagi kontekstni CLAUDE.md ga saqla (fayl bor bo'lsa, birlashtir), keyin oxiridagi "Keyingi qadamlar" bo'yicha davom et.
+Save the context below to CLAUDE.md (merge it if the file already exists), then continue with "Next steps" at the end.
 
 # 9er
-To'liq IELTS practice platformasi: Writing, Reading, Listening, Speaking. Foydalanuvchi har bir bo'limni alohida mashq qiladi. Loyiha haqidagi matnlarda uni faqat Writing platformasi deb yozma.
+A complete IELTS practice platform: Writing, Reading, Listening, Speaking. Users practise each section separately. In texts about the project, do not describe it as a Writing platform only.
 
 ## Stack
-- pnpm monorepo, TypeScript. Muhit: Windows, Git Bash, Node 22, pnpm 9
-- apps/web: Next.js 16 (App Router), Tailwind v4, shadcn/ui, next-themes. Faqat frontend
-- apps/api: Express 5, Zod. Butun backend shu yerda, modullar src/modules/<nom>
+- pnpm monorepo, TypeScript. Environment: Windows, Git Bash, Node 22, pnpm 9
+- apps/web: Next.js 16 (App Router), Tailwind v4, shadcn/ui, next-themes. Frontend only
+- apps/api: Express 5, Zod. The whole backend is here, modules in src/modules/<name>
 - packages/db: Drizzle ORM, pg, PostgreSQL (Neon, Frankfurt)
-- packages/types: umumiy tiplar
+- packages/types: shared types
 
-## Mahsulot qarorlari
-- UI faqat inglizcha
+## Product decisions
+- The UI is in English only
 
 ## Admin panel
-- Savollarni (Task 1 va Task 2) yuklash va tahrirlash
-- Userlar soni o'sishi va tushishi grafigi
-- Nechta user taskni boshlagani va nechtasi tugatgani statistikasi
+- Upload and edit questions (Task 1 and Task 2)
+- A chart of growth and decline in the number of users
+- Statistics on how many users started a task and how many finished it
 
-## Dizayn
-- Tilmoch.ai uslubidagi yashil UI, light va dark mode, Mulish shrifti
-- Rang, radius, shrift o'lchami va soya faqat apps/web/src/app/globals.css tokenlaridan olinadi
-- Yangi qiymat kerak bo'lsa, avval globals.css ga token qo'shiladi
-- Asosiy yashil #2EC262, ustidagi matn oq
-- shadcn komponentlari shu tokenlarga moslanadi
-- Logo va ikonkalar o'zimizniki, Tilmoch'niki ishlatilmaydi
+## Design
+- Green UI in the style of Tilmoch.ai, light and dark mode, Mulish font
+- Colors, radii, font sizes and shadows come only from the tokens in apps/web/src/app/globals.css
+- If a new value is needed, add a token to globals.css first
+- The main green is #2EC262, with white text on it
+- shadcn components are adapted to these tokens
+- The logo and icons are our own, Tilmoch's are not used
 
-## Qoidalar
-### Kod yozishda qat'iy qoidalar
-- Custom rang, o'lcham va shunga o'xshash style qiymatlari yozilmaydi, faqat variable (token) ishlatiladi
-- Berilgan vazifadan tashqariga chiqilmaydi, o'zingdan hech nima qo'shilmaydi
-- Aytilmagan joy o'zgartirilmaydi
-- Har bir ishda xavfsizlikka (security) qaraladi
-- Kod optimizatsiyasiga e'tibor beriladi
-- Bir xil UI ko'p joyda ishlatilsa, alohida reusable component qilib yoziladi
-- Xato xabari userga aniq sababini tushunarli qilib aytadi, faqat "error" so'zi chiqarilmaydi
+## Rules
+### Strict rules for writing code
+- Do not write custom colors, sizes or similar style values, use only variables (tokens)
+- Do not go beyond the given task and do not add anything on your own
+- Do not change anything that was not mentioned
+- Consider security in every task
+- Pay attention to code optimization
+- If the same UI is used in many places, write it as a separate reusable component
+- An error message tells the user the exact reason in a clear way, never just the word "error"
 
-### Loyiha qoidalari
-- Auth: Better Auth, Express ichida. Neon Auth ishlatilmaydi
-- Lokal ishda Neon'ning dev branch'i, production emas
-- .env commit qilinmaydi, DATABASE_URL chatga yozilmaydi
-- Audio fayllar keyin Cloudflare R2'da
-- Katta o'zgarishdan oldin reja ko'rsat va tasdiqni kut
+### Project rules
+- Auth: Better Auth, inside Express. Neon Auth is not used
+- Local work uses Neon's dev branch, not production
+- .env is not committed, and DATABASE_URL is not written in the chat
+- Audio files will go to Cloudflare R2 later
+- Before a big change, show a plan and wait for approval
 
-## Taklif, hali tasdiqlanmagan
-- `/` darhol practice sahifasi, alohida landing yo'q
-- (Tasdiqlangan) Savol tanlash login'siz. Mashq va full test Start'ida login so'raladi. Essay checker guest uchun ochiq, natijani saqlash uchun login so'raladi
-- SEO sahifalar: /writing/task-1, /writing/task-2
-- (Tasdiqlangan) Login: Telegram bot. Kontakt yuboriladi, 6 xonali kod keladi (2 daqiqa ishlaydi), kod saytga yoziladi
-- Deploy: web Vercel yoki Cloudflare Workers'da, api Railway, Render yoki Fly.io'da, DNS Cloudflare'da
-- Domen: 9er brendiga mos nom sotib olishdan oldin tanlanadi, "IELTS" savdo belgisi ekani hisobga olinadi
+## Proposals, not approved yet
+- `/` is the practice page right away, with no separate landing page
+- (Approved) Choosing a question needs no login. Login is required at the Start of a practice or a full test. The essay checker is open to guests, and login is required to save a result
+- SEO pages: /writing/task-1, /writing/task-2
+- (Approved) Login: Telegram bot. The user sends their contact, gets a 6-digit code (valid for 2 minutes) and types the code on the site
+- Deploy: web on Vercel or Cloudflare Workers, api on Railway, Render or Fly.io, DNS on Cloudflare
+- Domain: a name that fits the 9er brand is chosen before buying, keeping in mind that "IELTS" is a trademark
 
-## Etaplar (taklif, hali tasdiqlanmagan)
-1. Asos va savol tanlash
-2. Yozish ekrani
-3. Login va saqlash
-4. Admin: savollarni yuklash va tahrirlash
-5. Essay checker, natija sahifasi, AI limiti
-6. Mashqqa AI tekshiruv va qayta yozish
+## Stages (proposal, not approved yet)
+1. Foundation and question selection
+2. Writing screen
+3. Login and saving
+4. Admin: uploading and editing questions
+5. Essay checker, result page, AI limit
+6. AI check and rewriting in practice
 7. Full test
-8. Profil, admin statistikasi, ishga tushirish
+8. Profile, admin statistics, launch
 
-Admin panelga faqat admin deb belgilangan akkaunt kiradi (taklif).
+Only accounts marked as admin can open the admin panel (proposal).
 
-## Keyingi qadamlar
-1. Hozirgi holatni tekshir: globals.css va layout.tsx yangilanganmi, commit bormi. Style ulanmagan bo'lsa, globals.css faylini mendan so'ra
-2. Tasdiqlanmagan takliflarni mendan bittalab so'ra va javoblarni CLAUDE.md ga yoz
-3. Root'da `pnpm dev`: web va api birga ishga tushsin
+## Next steps
+1. Check the current state: are globals.css and layout.tsx updated, is there a commit. If the styles are not connected, ask me for the globals.css file
+2. Ask me about the unapproved proposals one by one and write the answers to CLAUDE.md
+3. `pnpm dev` in the root: web and api start together
 4. apps/api: Express server, tsconfig, GET /health
-5. packages/db: Drizzle config va Neon dev branch'iga ulanish, .env.example
-6. Auth, keyin Writing sahifalari
+5. packages/db: Drizzle config and connection to the Neon dev branch, .env.example
+6. Auth, then the Writing pages
 
-Hozir faqat 1 va 2 ni bajar, keyin 3-5 uchun reja ko'rsat. Tasdiqlamagunimcha kod yozma.
+Do only 1 and 2 now, then show a plan for 3-5. Do not write code until I approve.
