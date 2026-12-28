@@ -1,32 +1,32 @@
-# 9er
+# 🎯 9er
 
 An IELTS practice platform for Writing, Reading, Listening and Speaking.
 
-## What works today
+## ✅ What works today
 
-- **AI Writing Checker** for Task 1 (Academic and General) and Task 2: band scores for each criterion, mistakes with corrections, and advice
-- **Scan**: turn a photo of a question or an essay into text
-- **Login with Telegram**: a bot sends a 6-digit code
-- **Guest mode**: one free check a day without an account
-- Light and dark mode
+- 📝 **AI Writing Checker** for Task 1 (Academic and General) and Task 2: band scores for each criterion, mistakes with corrections, and advice
+- 📷 **Scan**: turn a photo of a question or an essay into text
+- 🔐 **Login with Telegram**: a bot sends a 6-digit code
+- 👤 **Guest mode**: one free check a day without an account
+- 🌗 Light and dark mode
 
-## Planned
+## 🚧 Planned
 
-- Practice questions and full tests for all four skills
-- An admin panel for questions and statistics
+- 📚 Practice questions and full tests for all four skills
+- 📊 An admin panel for questions and statistics
 
-## Tech stack
+## 🧱 Tech stack
 
 | Folder | What it is |
 | --- | --- |
-| `apps/web` | Next.js 16, Tailwind CSS v4 |
-| `apps/api` | Express 5, Zod, Better Auth, grammY |
-| `packages/db` | Drizzle ORM, PostgreSQL |
-| `packages/types` | Shared TypeScript types |
+| 🖥️ `apps/web` | Next.js 16, Tailwind CSS v4 |
+| ⚙️ `apps/api` | Express 5, Zod, Better Auth, grammY |
+| 🗄️ `packages/db` | Drizzle ORM, PostgreSQL |
+| 🧩 `packages/types` | Shared TypeScript types |
 
-Essays are checked by Gemini or Claude. You choose the provider in `.env`.
+🤖 Essays are checked by Gemini or Claude. You choose the provider in `.env`.
 
-## Run it locally
+## 🚀 Run it locally
 
 You need Node.js 22, pnpm 9, a PostgreSQL database and a Telegram bot from [@BotFather](https://t.me/BotFather).
 
@@ -64,4 +64,4 @@ You need Node.js 22, pnpm 9, a PostgreSQL database and a Telegram bot from [@Bot
    pnpm dev
    ```
 
-Open http://localhost:3000.
+🌐 Open http://localhost:3000.
